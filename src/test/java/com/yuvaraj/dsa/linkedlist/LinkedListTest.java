@@ -2,8 +2,12 @@ package com.yuvaraj.dsa.linkedlist;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.ArrayList;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class LinkedListTest {
@@ -219,5 +223,87 @@ class LinkedListTest {
     @Test
     void returnsMinValueWithDuplicatesButNoCycle() {
         assertEquals(Integer.MIN_VALUE, listOf(7, 7, 7).findCycleStart());
+    }
+
+    // --- mergeTwoLists ---
+
+    private static LinkedList.Node chain(int... values) {
+        LinkedList.Node dummy = new LinkedList.Node(0);
+        LinkedList.Node curr = dummy;
+        for (int value : values) {
+            curr.next = new LinkedList.Node(value);
+            curr = curr.next;
+        }
+        return dummy.next;
+    }
+
+    private static List<Integer> values(LinkedList.Node head) {
+        List<Integer> result = new ArrayList<>();
+        for (LinkedList.Node curr = head; curr != null; curr = curr.next) {
+            result.add(curr.val);
+        }
+        return result;
+    }
+
+    @Test
+    void mergesInterleavedLists() {
+        assertEquals(List.of(1, 1, 2, 3, 4, 4),
+                values(LinkedList.mergeTwoLists(chain(1, 2, 4), chain(1, 3, 4))));
+    }
+
+    @Test
+    void mergesWhenOneListIsEntirelySmaller() {
+        assertEquals(List.of(1, 2, 3, 4, 5, 6),
+                values(LinkedList.mergeTwoLists(chain(1, 2, 3), chain(4, 5, 6))));
+        assertEquals(List.of(1, 2, 3, 4, 5, 6),
+                values(LinkedList.mergeTwoLists(chain(4, 5, 6), chain(1, 2, 3))));
+    }
+
+    @Test
+    void mergesListsOfDifferentLengths() {
+        assertEquals(List.of(1, 2, 3, 5, 7, 9, 11),
+                values(LinkedList.mergeTwoLists(chain(2), chain(1, 3, 5, 7, 9, 11))));
+    }
+
+    @Test
+    void returnsOtherListWhenOneIsEmpty() {
+        assertEquals(List.of(0), values(LinkedList.mergeTwoLists(null, chain(0))));
+        assertEquals(List.of(4, 8), values(LinkedList.mergeTwoLists(chain(4, 8), null)));
+    }
+
+    @Test
+    void returnsNullWhenBothEmpty() {
+        assertNull(LinkedList.mergeTwoLists(null, null));
+    }
+
+    @Test
+    void mergesSingleNodes() {
+        assertEquals(List.of(1, 2), values(LinkedList.mergeTwoLists(chain(2), chain(1))));
+    }
+
+    @Test
+    void mergesDuplicatesAndNegatives() {
+        assertEquals(List.of(-5, -3, -3, 0, 0, 2, 2),
+                values(LinkedList.mergeTwoLists(chain(-3, 0, 2), chain(-5, -3, 0, 2))));
+    }
+
+    @Test
+    void takesFirstListNodeOnTies() {
+        LinkedList.Node a = chain(1);
+        LinkedList.Node b = chain(1);
+        LinkedList.Node merged = LinkedList.mergeTwoLists(a, b);
+        assertSame(a, merged);
+        assertSame(b, merged.next);
+    }
+
+    @Test
+    void reusesExistingNodesInsteadOfCopying() {
+        LinkedList.Node a = chain(1, 3);
+        LinkedList.Node three = a.next; // capture before merging re-points a.next
+        LinkedList.Node b = chain(2);
+        LinkedList.Node merged = LinkedList.mergeTwoLists(a, b);
+        assertSame(a, merged);
+        assertSame(b, merged.next);
+        assertSame(three, merged.next.next);
     }
 }

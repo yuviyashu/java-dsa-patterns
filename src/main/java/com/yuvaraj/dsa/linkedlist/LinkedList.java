@@ -1,16 +1,22 @@
 package com.yuvaraj.dsa.linkedlist;
 
+import java.util.Map;
+
 /**
  * Problem: https://leetcode.com/problems/reverse-linked-list/
  *          https://leetcode.com/problems/linked-list-cycle/
  *          https://leetcode.com/problems/linked-list-cycle-ii/
+ *          https://leetcode.com/problems/merge-two-sorted-lists/
  * Pattern: Linked List
  * Intuition: Reverse — like a conga line turning around: each person lets go of the one in front
  * and grabs the one behind instead. Cycle — like two runners on a track, one twice as fast: on a
  * loop the fast one always laps the slow one; on a straight road it just reaches the end. Cycle
  * start — after they meet, send one runner back to the start line; walking at the same pace, the
- * two meet again exactly where the loop begins.
- * Time: append O(1), reverse / hasCycle / findCycleStart O(n)   Space: O(1) extra
+ * two meet again exactly where the loop begins. Merge — like two sorted queues at a single
+ * counter: always serve whoever at the front is shorter, and when one queue empties, the rest of
+ * the other walks straight up.
+ * Time: append O(1), reverse / hasCycle / findCycleStart O(n), mergeTwoLists O(n + m)
+ * Space: O(1) extra
  */
 public class LinkedList {
 
@@ -166,6 +172,37 @@ public class LinkedList {
      */
     public int getLength(){
         return length;
+    }
+
+
+    /**
+     * Merges two ascending chains of nodes into one ascending chain by re-linking the existing
+     * nodes (no new nodes except a temporary dummy head). On equal values, {@code l1}'s node comes
+     * first.
+     *
+     * <p>Note: the input chains are consumed — their nodes become part of the returned chain.
+     *
+     * @param l1 head of the first sorted chain, or {@code null} if empty
+     * @param l2 head of the second sorted chain, or {@code null} if empty
+     * @return head of the merged chain, or {@code null} if both are empty
+     */
+    public static Node mergeTwoLists(Node l1, Node l2) {
+        Node dummy = new Node(0);
+        Node tail = dummy;
+
+        while (l1 != null && l2 != null) {
+            if (l1.val <= l2.val) {
+                tail.next = l1;
+                l1 = l1.next;
+            } else {
+                tail.next = l2;
+                l2 = l2.next;
+            }
+            tail = tail.next;
+        }
+
+        tail.next = (l1 != null) ? l1 : l2;   // attach leftover in O(1)
+        return dummy.next;
     }
 
 }

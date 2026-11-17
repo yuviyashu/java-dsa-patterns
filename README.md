@@ -29,8 +29,7 @@ flowchart TB
     classDef done fill:#2da44e,color:#fff,stroke:#2da44e
     classDef inprogress fill:#bf8700,color:#fff,stroke:#bf8700
     classDef next fill:#f6f8fa,color:#24292f,stroke:#8c959f
-    class A,B,C,H done
-    class I inprogress
+    class A,B,C,H,I done
     class D,E,F,G next
 ```
 
@@ -55,6 +54,7 @@ flowchart TB
 | 13 | [Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/) | Linked List | O(n) | O(1) | [Java](src/main/java/com/yuvaraj/dsa/linkedlist/LinkedList.java) |
 | 14 | [Linked List Cycle](https://leetcode.com/problems/linked-list-cycle/) | Linked List | O(n) | O(1) | [Java](src/main/java/com/yuvaraj/dsa/linkedlist/LinkedList.java) |
 | 15 | [Linked List Cycle II](https://leetcode.com/problems/linked-list-cycle-ii/) | Linked List | O(n) | O(1) | [Java](src/main/java/com/yuvaraj/dsa/linkedlist/LinkedList.java) |
+| 16 | [Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists/) | Linked List | O(n + m) | O(1) | [Java](src/main/java/com/yuvaraj/dsa/linkedlist/LinkedList.java) |
 
 <sub>Group Anagrams: n = number of strings, k = length of the longest string ·
 \* excluding output and sort space ·
