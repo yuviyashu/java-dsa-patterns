@@ -57,10 +57,12 @@ flowchart TB
 | 15 | [Linked List Cycle II](https://leetcode.com/problems/linked-list-cycle-ii/) | Linked List | O(n) | O(1) | [Java](src/main/java/com/yuvaraj/dsa/linkedlist/LinkedList.java) |
 | 16 | [Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists/) | Linked List | O(n + m) | O(1) | [Java](src/main/java/com/yuvaraj/dsa/linkedlist/LinkedList.java) |
 | 17 | [Valid Parentheses](https://leetcode.com/problems/valid-parentheses/) | Stack | O(n) | O(n) | [Java](src/main/java/com/yuvaraj/dsa/stack/ValidParentheses.java) |
+| 18 | [Min Stack](https://leetcode.com/problems/min-stack/) | Stack | O(1)‡ | O(n) | [Java](src/main/java/com/yuvaraj/dsa/stack/MinStack.java) |
 
 <sub>Group Anagrams: n = number of strings, k = length of the longest string ·
 \* excluding output and sort space ·
-† includes sorting the input; the search itself is O(log n)</sub>
+† includes sorting the input; the search itself is O(log n) ·
+‡ per operation (push, pop, top, getMin)</sub>
 
 ## Pattern Notes
 
