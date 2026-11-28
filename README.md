@@ -58,11 +58,13 @@ flowchart TB
 | 16 | [Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists/) | Linked List | O(n + m) | O(1) | [Java](src/main/java/com/yuvaraj/dsa/linkedlist/LinkedList.java) |
 | 17 | [Valid Parentheses](https://leetcode.com/problems/valid-parentheses/) | Stack | O(n) | O(n) | [Java](src/main/java/com/yuvaraj/dsa/stack/ValidParentheses.java) |
 | 18 | [Min Stack](https://leetcode.com/problems/min-stack/) | Stack | O(1)‡ | O(n) | [Java](src/main/java/com/yuvaraj/dsa/stack/MinStack.java) |
+| 19 | [Implement Queue using Stacks](https://leetcode.com/problems/implement-queue-using-stacks/) | Stack | O(1)§ | O(n) | [Java](src/main/java/com/yuvaraj/dsa/stack/MyQueue.java) |
 
 <sub>Group Anagrams: n = number of strings, k = length of the longest string ·
 \* excluding output and sort space ·
 † includes sorting the input; the search itself is O(log n) ·
-‡ per operation (push, pop, top, getMin)</sub>
+‡ per operation (push, pop, top, getMin) ·
+§ amortized per operation; a single pop/peek can be O(n) when the outbox is refilled</sub>
 
 ## Pattern Notes
 
